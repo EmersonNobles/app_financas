@@ -1,26 +1,31 @@
 # FinançasPro
 
-App de gestão financeira pessoal construído com Next.js 16, Supabase e shadcn/ui.
+App de gestão financeira pessoal — Next.js 16, Supabase, shadcn/ui.
 
-## Como configurar e rodar
+---
 
-### 1. Criar projeto no Supabase
+## Rodar localmente
 
-1. Acesse [supabase.com](https://supabase.com) e crie uma conta gratuita
+### 1. Banco de dados (Supabase)
+
+1. Crie uma conta gratuita em [supabase.com](https://supabase.com)
 2. Crie um novo projeto
-3. Vá em **SQL Editor** e cole todo o conteúdo do arquivo `supabase/schema.sql`
-4. Execute o script — ele cria as tabelas, categorias e regras de segurança (RLS)
+3. Vá em **SQL Editor → New query**, cole o conteúdo de `supabase/schema.sql` e clique em **Run**
 
-### 2. Configurar variáveis de ambiente
+### 2. Variáveis de ambiente
 
-No arquivo `.env.local`, substitua os valores:
+```bash
+cp .env.example .env.local
+```
+
+Abra `.env.local` e preencha com suas chaves (**Supabase → Settings → API**):
 
 ```
 NEXT_PUBLIC_SUPABASE_URL=https://SEU_PROJETO.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=SUA_CHAVE_ANON
 ```
 
-Esses valores estão em: **Supabase → Settings → API**
+> **Segurança:** `.env.local` está no `.gitignore` e nunca é enviado ao repositório.
 
 ### 3. Instalar e rodar
 
@@ -29,29 +34,47 @@ npm install
 npm run dev
 ```
 
-Acesse: http://localhost:3000
+Acesse: `http://localhost:3000`
 
-## Funcionalidades
-
-- **Landing Page** pública com apresentação do produto
-- **Autenticação** com email e senha via Supabase Auth
-- **Dashboard** com resumo mensal, gráfico de pizza e navegação por período
-- **Transações** — cadastro de receitas e despesas (fixas, recorrentes, parceladas, únicas)
-- **Cartões & Faturas** — gestão de cartões de crédito e débito com visualização de faturas
-- **Projeções** — estimativas futuras baseadas em transações fixas, recorrentes e parceladas
-- **Exportação CSV** com filtros aplicados
-
-## Stack
-
-- Next.js 16 (App Router)
-- TypeScript
-- Tailwind CSS + shadcn/ui
-- Recharts (gráficos)
-- Supabase (PostgreSQL + Auth + RLS)
+---
 
 ## Deploy na Vercel
 
-1. Faça push do código para o GitHub
-2. Importe o repositório na Vercel
-3. Configure as variáveis de ambiente no painel da Vercel
-4. Deploy automático a cada push na branch principal
+1. Acesse [vercel.com](https://vercel.com) e faça login com sua conta GitHub
+2. Clique em **Add New → Project**
+3. Selecione o repositório `appfinanceiro`
+4. Na seção **Environment Variables**, adicione as duas variáveis abaixo:
+
+| Nome | Valor |
+|------|-------|
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://SEU_PROJETO.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `SUA_CHAVE_ANON` |
+
+5. Clique em **Deploy**
+
+A partir daí, cada push na branch `master` dispara um novo deploy automaticamente.
+
+---
+
+## Stack
+
+| Camada | Tecnologia |
+|--------|-----------|
+| Framework | Next.js 16 (App Router) |
+| Linguagem | TypeScript |
+| UI | Tailwind CSS + shadcn/ui |
+| Gráficos | Recharts |
+| Backend | Supabase (PostgreSQL + Auth + RLS) |
+| Deploy | Vercel |
+
+## Funcionalidades
+
+- Landing page pública com modo escuro/claro
+- Autenticação via Supabase Auth (login, cadastro, confirmação por e-mail)
+- Dashboard financeiro com gráfico de pizza e navegação por período
+- CRUD de transações (fixas, recorrentes, parceladas, únicas)
+- Gestão de cartões de crédito/débito e faturas
+- Projeções financeiras futuras
+- Exportação CSV com filtros aplicados
+- Layout responsivo mobile-first
+- Modo escuro/claro persistente em todas as páginas
